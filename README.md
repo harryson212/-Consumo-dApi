@@ -13,7 +13,7 @@ A diferencia de Rick and Morty (que envuelve la lista en `{"info":..., "results"
 esta API devuelve directamente un **array JSON** con las películas de Ghibli. Por eso
 `FilmApiService.getFilms()` retorna `List<FilmDto>` en vez de un `FilmResponseDto`.
 
-## Estructura del proyecto (idéntica a la de tus capturas)
+## Estructura del proyecto 
 
 ```
 com.example.apighibli
@@ -42,7 +42,7 @@ com.example.apighibli
     └── theme/ (Color.kt, Type.kt, Theme.kt)
 ```
 
-## Flujo de datos (igual al diagrama de tus infografías)
+## Flujo de datos 
 
 ```
 FilmApiService → FilmRepositoryImpl → FilmRepository → GetFilmsUseCase → FilmViewModel → FilmScreen
@@ -51,7 +51,7 @@ FilmApiService → FilmRepositoryImpl → FilmRepository → GetFilmsUseCase →
 Los datos bajan (Retrofit → Moshi → DTO → Mapper → Domain → StateFlow → Compose).
 Los eventos suben (Compose → ViewModel → UseCase → Repository).
 
-## Stack usado (igual al de tus infografías)
+## Stack usado 
 
 - **Retrofit 2.11.0** — cliente HTTP
 - **Moshi 1.15.1 + KSP** — serialización JSON → Kotlin (sin reflexión, adapters generados en compilación)
@@ -79,12 +79,3 @@ Los eventos suben (Compose → ViewModel → UseCase → Repository).
 
 Ya está en el `AndroidManifest.xml`. Sin él la app no puede conectarse a internet
 (uno de los errores más comunes al probar Retrofit por primera vez, como bien dice tu PDF).
-
-## Diferencias clave frente al ejemplo de Rick and Morty
-
-| Rick and Morty | Studio Ghibli (este proyecto) |
-|---|---|
-| `character?name=Rick` (con query param) | `films` (sin query param, trae todo) |
-| Respuesta envuelta en `info` + `results` | Respuesta es un array JSON directo |
-| `CharacterResponseDto` (wrapper) | No hace falta wrapper, `List<FilmDto>` directo |
-| Búsqueda por nombre con botón | Carga automática al entrar a la pantalla |
