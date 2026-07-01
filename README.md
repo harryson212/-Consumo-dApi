@@ -1,5 +1,4 @@
-# API Ghibli — Proyecto Android (Clean Architecture)
-
+# API Ghibli — Proyecto Android 
 Este proyecto sigue **exactamente la misma arquitectura por capas** explicada en tus PDFs
 ("Consumo de API Rick and Morty" y "Consumo API Android") y en las infografías
 (REST/JSON → DTO → Moshi → Retrofit → Repository → UseCase → ViewModel → Compose),
